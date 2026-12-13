@@ -5,17 +5,11 @@ A _very_ minimal Javascript library for working out the current lunar phase.
 To get started, you can either directly import lunar.js to your HTML file or use a package manager like Deno or npm.
 
 ```js
-// Depends on what package manager you're using. This example is for regular js.
-const { getMoonPhase } = require('./lunar.js');
+import { getMoonPhase } from './src/lunar.js';
 
-// Create a date object, or use Date() to represent the current time.
 const date = new Date('2024-02-28');
-
-// Find the current moon phase
 const moonPhase = getMoonPhase(date);
-
-// You will recieve an object like this
-{text: 'Waning Gibbous', emoji: '🌖'}
+// { text: 'Waning Gibbous', emoji: '🌖' }
 ```
 
 You can find a better example in [the examples folder](demos/index.html)
