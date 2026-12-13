@@ -2,12 +2,20 @@
     <head>
         <meta charset="utf-8" /> <!-- Really important if you want to render emojis properly -->
         <title>lunar demo</title>
-        <script type="text/javascript" src="../src/lunar.js"></script>
     </head>
     <body>
         <h1>Lunar demo</h1>
         <input type="date" id="date" />
-        <input type="button" value="Get lunar date" onclick="this.value = getMoonPhase(new Date(document.getElementById('date').value)).emoji" />
+        <input type="button" id="submit" value="Get lunar date" />
+        <script type="module">
+            import { getMoonPhase } from '../src/lunar.js';
+
+            document.getElementById('submit').addEventListener('click', (event) => {
+                const value = document.getElementById('date').value;
+                const date = value ? new Date(value) : new Date();
+                event.target.value = getMoonPhase(date).emoji;
+            });
+        </script>
     </body>
     <style>
         body {
